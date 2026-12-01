@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:project_c/db/propriedade_dao.dart';
 import 'package:project_c/domain/propriedade.dart';
+import 'package:project_c/pages/detail.page.dart';
 
 class VistosPage extends StatefulWidget {
   const VistosPage({super.key});

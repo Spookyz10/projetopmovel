@@ -9,6 +9,7 @@ class Propriedade {
   late String genero;
   late double nota; // avaliação (pq double?)
   late int favorito; //pagina
+  late String sinopse;
 
   Propriedade({
     required this.urlImage,
@@ -17,6 +18,7 @@ class Propriedade {
     required this.genero,
     required this.nota,
     required this.favorito,
+    required this.sinopse,
   });
 
   //é nescessario adicionar o id, para enumerar os filmes, tipo uma tabela,
@@ -29,5 +31,6 @@ class Propriedade {
     genero = json['genero'];
     nota = json['nota'];
     favorito = json['favorito'];
+    sinopse = json['sinopse'];
   }
 }
