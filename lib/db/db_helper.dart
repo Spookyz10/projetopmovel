@@ -54,6 +54,16 @@ class DBHelper {
     );
 
     /*KET DATABASE*/
+    await db.execute('''CREATE TABLE USUARIO (
+      user TEXT,
+      password REAL
+      );
+      ''');
+
+    await db.execute(
+      "INSERT INTO USUARIO (user, password) VALUES ('Laryssa', 123);",
+    );
+
     await db.execute('''CREATE TABLE PROPRIEDADE (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       urlimage TEXT,

@@ -1,11 +1,13 @@
+//KET
 class Propriedade {
   //Você precisa usar late porque, no construtor fromJson, as variáveis
   // são preenchidas depois que o objeto começa a ser criado.
+  late int id;
   late String urlImage;
   late String filme;
   late String ano;
   late String genero;
-  late double nota; // avaliação
+  late double nota; // avaliação (pq double?)
   late int favorito; //pagina
 
   Propriedade({
@@ -17,7 +19,10 @@ class Propriedade {
     required this.favorito,
   });
 
+  //é nescessario adicionar o id, para enumerar os filmes, tipo uma tabela,
+  //posso excluir filmes pelo id dele, mais facil ou modificar
   Propriedade.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     urlImage = json['urlimage'];
     filme = json['filme'];
     ano = json['ano'];
