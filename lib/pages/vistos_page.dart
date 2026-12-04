@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:project_c/db/propriedade_dao.dart';
 import 'package:project_c/domain/propriedade.dart';
 import 'package:project_c/pages/detail.page.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class VistosPage extends StatefulWidget {
   const VistosPage({super.key});
@@ -40,7 +41,30 @@ class _VistosPageState extends State<VistosPage> {
         itemBuilder: (context, index) {
           Propriedade p = listaPropriedades[index];
 
-          return filmeItem(p.urlImage, p.filme, p.ano, p.genero, p.nota);
+            //tornar o filme clicavel
+          return InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailPage(
+                    propriedade: p,
+                    location: LatLng(-9.7342, -36.6556),
+                    markers: {
+                      Marker(
+                        markerId: MarkerId('cinema'),
+                        position: LatLng(-9.7342, -36.6556),
+                        infoWindow: InfoWindow(
+                          title: 'Cinesystem - Partage Arapiraca',
+                        ),
+                      ),
+                    },
+                  ),
+                ),
+              );
+            },
+            child: filmeItem(p.urlImage, p.filme, p.ano, p.genero, p.nota),
+          );
         },
       ),
     );

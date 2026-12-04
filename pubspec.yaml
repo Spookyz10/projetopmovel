@@ -18,6 +18,7 @@ dependencies:
   dio:
   url_launcher: ^6.3.2
   google_maps_flutter: ^2.18.1
+  geolocator: ^14.0.2
 
 dev_dependencies:
   flutter_test:
