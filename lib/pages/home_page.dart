@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
+import '../domain/distancias_cinema.dart';
 import 'main_page.dart';
 import 'profile_page.dart';
 import 'detalhes_page.dart';
@@ -34,7 +36,10 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
-      body: pages[selectedIndex],
+      body: ChangeNotifierProvider(
+        create: (_) => DistanciasCinema(),
+        child: pages[selectedIndex],
+      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 0, 20, 0),

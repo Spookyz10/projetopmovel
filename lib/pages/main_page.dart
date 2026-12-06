@@ -3,6 +3,7 @@ import 'package:project_c/api/fake_api_home.dart';
 import 'package:project_c/api/tvmaze_api.dart';
 import 'package:project_c/domain/recomendacao_home.dart';
 import 'package:project_c/domain/serie.dart';
+import 'package:project_c/widget/mapa_cinema.dart';
 import 'package:project_c/widget/home_api_widgets.dart';
 import 'package:url_launcher/link.dart';
 
@@ -166,6 +167,8 @@ class _MainPageState extends State<MainPage> {
                   ),
                 ],
               ),
+              _sectionTitle('Cinema em Arapiraca'),
+              const MapaCinema(),
               _sectionTitle('Escolhas da semana'),
               _buildRecomendacoes(),
               _sectionTitle('Séries para descobrir'),
