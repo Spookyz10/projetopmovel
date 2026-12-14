@@ -10,7 +10,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="SUA_CHAVE_AQUI" />
+            android:value="AIzaSyDXw8FMBumMDyQLnMuP2ytnC2g62RN708o" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

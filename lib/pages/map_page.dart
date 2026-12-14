@@ -63,14 +63,34 @@ class MapPage extends StatefulWidget {
     @override
     Widget build(BuildContext context) {
       return Scaffold(
-        body: GoogleMap(
-          mapType: MapType.hybrid,
-          markers: _markers,
-          initialCameraPosition: _kGooglePlex,
-          onMapCreated: (GoogleMapController controller) {
-            _controller.complete(controller);
-          },
+        body: Stack(
+          children: [
+            GoogleMap(
+             mapType: MapType.hybrid,
+             markers: _markers,
+             initialCameraPosition: _kGooglePlex,
+              onMapCreated: (GoogleMapController controller) {
+               _controller.complete(controller);
+        },
+      ),
+
+          Positioned(
+            left: 16,
+            top: 40,
+            child: IconButton(
+            onPressed: () {
+            Navigator.pop(context);
+       },
+         icon: Icon(
+            Icons.arrow_back_ios,
+            color: Colors.white,
+            size: 32,
+           ),
+          ),
         ),
+       ],
+      ),
+
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _goToTheCinema,
           label: const Text('Ir para o Cinema'),

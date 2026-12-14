@@ -2,6 +2,7 @@
 import 'package:project_c/domain/propriedade.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:project_c/pages/map_page.dart';
 
 class DetailPage extends StatefulWidget {
   Propriedade propriedade;
@@ -88,6 +89,19 @@ class DetailPage extends StatefulWidget {
                   fontSize: 16,
                   color: Colors.black87,
                 ),
+              ),
+
+              SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const MapPage(),
+                    ),
+                  );
+                },
+                child: Text('Ver mapa completo'),
               ),
             ]
           ),
