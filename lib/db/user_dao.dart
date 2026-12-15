@@ -8,8 +8,8 @@ class UserDao {
     Database db = await DBHelper().initDB();
     String sql = '''
         SELECT *
-        FROM USER
-        WHERE username = ? AND password = ?;
+        FROM USUARIO
+        WHERE user = ? AND password = ?;
     ''';
 
     var result = await db.rawQuery(sql, [username, password]);

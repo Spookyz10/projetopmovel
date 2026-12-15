@@ -1,13 +1,19 @@
 import 'package:dio/dio.dart';
 import 'package:project_c/domain/serie.dart';
+import 'package:project_c/domain/movie_details.dart';
 
 class TvmazeApi {
-  final Dio _dio = Dio(
-    BaseOptions(
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-    ),
-  );
+  final Dio _dio;
+
+  TvmazeApi({Dio? dio})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 10),
+              receiveTimeout: const Duration(seconds: 10),
+            ),
+          );
 
   Future<List<Serie>> listarSeries() async {
     try {
@@ -17,7 +23,7 @@ class TvmazeApi {
       );
       final data = response.data;
       if (data == null) throw const FormatException('Resposta vazia.');
-      // A API pagina até 250 séries. A Home exibe somente os primeiros 12 itens.
+
       return data
           .take(12)
           .map((item) => Serie.fromJson(item as Map<String, dynamic>))

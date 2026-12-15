@@ -27,7 +27,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    _profileApi = widget.api ?? ProfileApi();
+    _profileApi = ProfileApi();
     _profileFuture = _profileApi.getProfile();
     _loadLocalData();
   }
@@ -39,15 +39,13 @@ class _ProfilePageState extends State<ProfilePage> {
         _configDao.getValor('notificacoes'),
         _propertyDao.listarFavoritos(),
       ]);
-      if (!mounted) return;
+
       setState(() {
         _fullScreen = values[0] as bool;
         _notifications = values[1] as bool;
         _favorites = values[2] as List<Propriedade>;
       });
-    } catch (_) {
-      // O perfil remoto continua visível caso o banco local falhe.
-    }
+    } catch (_) {}
   }
 
   void _reload() {
@@ -199,7 +197,6 @@ class _ProfileHeader extends StatelessWidget {
                 ? const _AvatarFallback()
                 : Image.network(
                     profile.avatarUrl,
-                    fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => const _AvatarFallback(),
                   ),
           ),
@@ -469,7 +466,7 @@ class _ProfileError extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              error.toString().replaceFirst('Exception: ', ''),
+              "Error",
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white60, height: 1.4),
             ),

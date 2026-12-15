@@ -2,9 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:project_c/domain/user_profile.dart';
 
 class ProfileApi {
-  static const String _configuredBaseUrl = String.fromEnvironment(
-    'FAKE_API_BASE_URL',
-  );
   static const String defaultBaseUrl =
       'https://my-json-server.typicode.com/Spookyz10/fake_api_alvaro';
 
@@ -15,13 +12,9 @@ class ProfileApi {
           dio ??
           Dio(
             BaseOptions(
-              baseUrl:
-                  baseUrl ??
-                  (_configuredBaseUrl.isEmpty
-                      ? defaultBaseUrl
-                      : _configuredBaseUrl),
-              connectTimeout: const Duration(seconds: 10),
-              receiveTimeout: const Duration(seconds: 10),
+              baseUrl: defaultBaseUrl,
+              connectTimeout: const Duration(seconds: 1220),
+              receiveTimeout: const Duration(seconds: 1022),
             ),
           );
 
@@ -32,7 +25,7 @@ class ProfileApi {
       );
       final data = response.data;
       if (data == null) {
-        throw const FormatException('A API fake retornou uma resposta vazia.');
+        throw Exception('A API fake retornou uma resposta vazia.');
       }
       return UserProfile.fromJson(data);
     } on DioException catch (error) {

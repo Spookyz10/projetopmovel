@@ -1,8 +1,10 @@
 //KET
 import 'package:flutter/material.dart';
 import 'package:project_c/db/shared_prefs.dart';
-import 'package:project_c/db/user_dao.dart';
+import 'package:project_c/api/propriedades_api.dart';
+import 'package:project_c/domain/user.dart';
 import 'package:project_c/pages/home_page.dart';
+import 'package:project_c/db/user_dao.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -17,9 +19,14 @@ class _LoginPageState extends State<LoginPage> {
   TextEditingController passwordController = TextEditingController();
 
   @override
+  void initState(){
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF121212), // Fundo escuro igual ao do app
+      backgroundColor: const Color(0xFF121212),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -27,11 +34,10 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Ícone ou Logo
               const Icon(
                 Icons.movie_creation_outlined,
                 size: 72,
-                color: Color(0xFF8B5CF6), // Roxo do tema
+                color: Color(0xFF8B5CF6),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -45,8 +51,9 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 32),
 
-              // Campo de Usuário
+              // usuário:
               TextField(
+                //vincula a caixinha ao controlador do usuario
                 controller: userController,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
@@ -59,9 +66,10 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              // Campo de Senha
+              // senha:
               TextField(
                 controller: passwordController,
+                // pontinhos
                 obscureText: true,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
@@ -75,43 +83,21 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 24),
 
-              // Botão Entrar
+              // Botão:
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8B5CF6), // Roxo do app
-                  padding: const EdgeInsets.symmetric(vertical:14),
+                  backgroundColor: const Color(0xFF8B5CF6),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
+                //executa a validação ao ser clicado
                 onPressed: onPressed,
                 child: const Text(
                   'Entrar',
                   style: TextStyle(
                     color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Botão Cadastrar Usuário
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  side: const BorderSide(color: Color(0xFF8B5CF6)),
-                  padding: const EdgeInsets.symmetric(vertical:14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                onPressed: () {},
-                child: const Text(
-                  'Cadastrar Usuário',
-                  style: TextStyle(
-                    color: Color(0xFF8B5CF6),
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
                   ),
@@ -124,29 +110,33 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+
   onPressed() async {
     String username = userController.text;
     String password = passwordController.text;
 
+    // chama a authapi
     bool isAuth = await UserDao().login(username, password);
 
+    // se a api retornar um objeto válido, faz o login
     if (isAuth) {
-      prefs.setUserStatus(true);
-
-      if (!mounted) return;
+      //salva o estado
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (context) {
-            return const HomePage();
+            return HomePage();
           },
         ),
       );
+
+      prefs.setUserStatus(true);
     } else {
-      print('Usuário e/ou senha incorretos');
+      print('User e/ou passsword incorretos');
     }
   }
 
+  //circulo
   OutlineInputBorder buildUserOutlineInputBorder() {
     return const OutlineInputBorder(
       borderSide: BorderSide(color: Colors.grey),

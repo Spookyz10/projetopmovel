@@ -1,3 +1,4 @@
+//KET
 import 'package:flutter/material.dart';
 import 'package:project_c/db/propriedade_dao.dart';
 import 'package:project_c/domain/propriedade.dart';
@@ -20,7 +21,7 @@ class _FavoritosPageState extends State<FavoritosPage> {
   }
 
   loadData() async {
-    listaFavoritos = await PropriedadeDao().listarPropriedades();
+    listaFavoritos = await PropriedadeDao().listarFavoritos();
     setState(() {});
   }
 
