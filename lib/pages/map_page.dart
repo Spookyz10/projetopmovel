@@ -1,10 +1,10 @@
 //KET
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart'; //utiliza o mapa, marcadores, coordenadas, camera.
+import 'package:geolocator/geolocator.dart'; //obter localização do dispositivo e calcular a distancia.
 
-class MapPage extends StatefulWidget {
+class MapPage extends StatefulWidget { //classe pai
   const MapPage({super.key});
 
   @override
@@ -13,23 +13,25 @@ class MapPage extends StatefulWidget {
 
 class MapSampleState extends State<MapPage> {
   //Os marcadores
-  late Set<Marker> _markers = {};
-  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  late Set<Marker> _markers = {}; //late pq ela será inicializade antes de ser utilizada, logo após diz que teremos um conjunto de marcadores que n serão repetidos.
+  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>(); //o googlemapcontroller, permite q a gente controle o mapa dps de criado, como movimentar a camera, dar zoom, etc
+  //final pq ele só recebe o valor uma vez
 
   @override
   void initState() {
-    super.initState();
-    loadData();
+    super.initState(); //chama a implementação orginal da classe pai
+    loadData(); //começa a buscar a localização e a preparar os marcadores.
   }
 
-  loadData() async {
+  loadData() async { //async pq pode demorar pegar a localização e calcular ela.
     // Obter posicao atual
-    Position postition = await _determinePosition();
-    LatLng myPosition = LatLng(postition.latitude, postition.longitude);
+    Position postition = await _determinePosition(); //determina a posição do dispositivo.
+    LatLng myPosition = LatLng(postition.latitude, postition.longitude); //pega essas duas informações do position, q é lat e long, e dizemos que ele é MyPosition e precisamos criar esses dois, pq o googlemaps espera
+    // receber as coordenadas em lat e longe, alem do calculo da distancia.
 
     //Calculo de distancia entre as posicoes
-    late final double distancia = Geolocator.distanceBetween(
-      postition.latitude,
+    late final double distancia = Geolocator.distanceBetween( //late pq ela vai ser inicializada antes de receber um valor e final pq só vai receber um valor.
+      postition.latitude, //distancebetween recebe quatro valores, calculando a distancia do dispositivo para o cinema
       postition.longitude,
       -9.7342, //latitude cinema
       -36.6556, //longitude cinema
@@ -38,7 +40,7 @@ class MapSampleState extends State<MapPage> {
     await Future.delayed(Duration(seconds: 2));
 
     // Atualizar os markers
-    setState(() {
+    setState(() { //set pq ele avisa que algo mudou e precisa atualizar a tela
       _markers = {
         Marker(
           markerId: MarkerId('1'),
@@ -50,14 +52,14 @@ class MapSampleState extends State<MapPage> {
           position: LatLng(-9.7342, -36.6556),
           infoWindow: InfoWindow(
             title: 'Cinesystem - Partage Arapiraca',
-            snippet: 'Distância: ${(distancia / 1000).toStringAsFixed(2)} km',
+            snippet: 'Distância: ${(distancia / 1000).toStringAsFixed(2)} km', //2, indica quntas casas decimais queremos q exiba
           ),
         ),
       };
     });
 
 
-    // Mover a camera
+    // Mover a camera para a minha posição
     _goToMyPosition(myPosition);
   }
 
@@ -96,9 +98,10 @@ class MapSampleState extends State<MapPage> {
     );
   }
 
-  Future<void> _goToMyPosition(LatLng newPosition) async {
-    final GoogleMapController controller = await _controller.future;
-    await controller.animateCamera(
+    //configurações para a camera se movimentar para MyPosition
+  Future<void> _goToMyPosition(LatLng newPosition) async { //algo que estará disponivel no futuro
+    final GoogleMapController controller = await _controller.future; //"espere ate q o controlador do mapa esteja pronto"
+    await controller.animateCamera( //animate movimenta a camera de forma animada
       CameraUpdate.newCameraPosition(
         CameraPosition(target: newPosition, zoom: 13.5),
       ),
@@ -106,28 +109,28 @@ class MapSampleState extends State<MapPage> {
   }
 
   Future<Position> _determinePosition() async {
-    bool serviceEnabled;
-    LocationPermission permission;
+    bool serviceEnabled; //verifica se a loc do cell esta ligada
+    LocationPermission permission; //verifica se o app tem permissao para acessa-la
 
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    serviceEnabled = await Geolocator.isLocationServiceEnabled(); //verifica se a localização do dispositivo esta ativada
     if (!serviceEnabled) {
       return Future.error('Location services are disabled.');
     }
 
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
+    permission = await Geolocator.checkPermission(); //verifica se o app ja tem acesso a loc
+    if (permission == LocationPermission.denied) {  //verifica se a permissao foi negada ou n
+      permission = await Geolocator.requestPermission(); //solicita a autorização do usuario
       if (permission == LocationPermission.denied) {
         return Future.error('Location permissions are denied');
       }
     }
 
-    if (permission == LocationPermission.deniedForever) {
+    if (permission == LocationPermission.deniedForever) { //pergunta dnv e pergunta "forever", vai negar pra sempre?
       return Future.error(
         'Location permissions are permanently denied, we cannot request permissions.',
       );
     }
 
-    return await Geolocator.getCurrentPosition();
+    return await Geolocator.getCurrentPosition(); //se esta tudo ok, ele finalmente obtem a localização atual do dispositivo
   }
 }
