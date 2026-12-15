@@ -1,7 +1,7 @@
 //KET
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart'; //utiliza o mapa, marcadores, coordenadas, camera.
+import 'package:google_maps_flutter/google_maps_flutter.dart'; //mapa, marcadores, coordenadas, camera.
 import 'package:geolocator/geolocator.dart'; //obter localização do dispositivo e calcular a distancia.
 
 class MapPage extends StatefulWidget { //classe pai
@@ -14,7 +14,7 @@ class MapPage extends StatefulWidget { //classe pai
 class MapSampleState extends State<MapPage> {
   //Os marcadores
   late Set<Marker> _markers = {}; //late pq ela será inicializade antes de ser utilizada, logo após diz que teremos um conjunto de marcadores que n serão repetidos.
-  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>(); //o googlemapcontroller, permite q a gente controle o mapa dps de criado, como movimentar a camera, dar zoom, etc
+  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>(); //o googlemapcontroller, controle o mapa dps de criado, a camera, dar zoom, etc
   //final pq ele só recebe o valor uma vez
 
   @override
@@ -64,7 +64,7 @@ class MapSampleState extends State<MapPage> {
   }
 
   //camera da posição inicial
-  static const CameraPosition _initialPosition = CameraPosition(
+  static const CameraPosition _initialPosition = CameraPosition( //static - pertence a classe, const - é constante
     target: LatLng(-9.651357, -35.733859),
     zoom: 13.5,
   );
@@ -72,7 +72,7 @@ class MapSampleState extends State<MapPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
+      body: Stack( //elemento em cima do outro
         children: [
           GoogleMap(
             mapType: MapType.hybrid,

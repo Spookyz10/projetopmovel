@@ -1,10 +1,10 @@
 //KET
-import 'package:project_c/domain/propriedade.dart'; // dados do filme
-import 'package:flutter/material.dart'; // funcionalidades do flutter
-import 'package:google_maps_flutter/google_maps_flutter.dart'; // permite usarmos o mapa dentro do app
+import 'package:project_c/domain/propriedade.dart';
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:project_c/pages/map_page.dart'; //temos um botão que chamará a mappage
 
-class DetailPage extends StatefulWidget { //cria a classe DetailPage, aqui ela recebe os marcadores
+class DetailPage extends StatefulWidget { //cria
   Propriedade propriedade; //aq são três atributos que nossa DetailPage precisará receber
   LatLng location; //recebe a coordenada q será utilizada para posicionar a câmera inicialmente no mapa.
   Set<Marker> markers; //set pq ele n permite elementos repetidos, por isso set e n List
@@ -20,7 +20,7 @@ class DetailPage extends StatefulWidget { //cria a classe DetailPage, aqui ela r
   State<DetailPage> createState() => _DetailPageState();
 }
 
-  class _DetailPageState extends State<DetailPage>{ //classe responsavel por construir a interface e acessa oa dados
+  class _DetailPageState extends State<DetailPage>{ //constrói a interface e acessa os dados
   Propriedade get propriedade => widget.propriedade; //widget.propriedade vai acessar o objeto dos filmes que o construtor recebeu, o get vai facilitar esse acesso.
 
   @override
@@ -100,7 +100,10 @@ class DetailPage extends StatefulWidget { //cria a classe DetailPage, aqui ela r
               SizedBox(height: 24),
               ElevatedButton( //cria o botão visualmente
                 onPressed: () { //torna ele clicável
-                  Navigator.push( //navigator é responsavel pela navegação entre as telas
+                  Navigator.push( //navigator é r
+
+
+                     // esponsavel pela navegação entre as telas
                     context,
                     MaterialPageRoute( //cria a rota de navegação
                       builder: (context) => const MapPage(),
